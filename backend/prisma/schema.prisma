@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id          String     @id @default(uuid())
+  bankName    String
+  accountName String
+  accountNo   String
+  payments    Payment[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model Payment {
+  id             String        @id @default(uuid())
+  account        Account       @relation(fields: [accountId], references: [id])
+  accountId      String
+  amountSatang   Int
+  currency       String        @default("THB")
+  payerName      String
+  payerPhone     String?
+  referenceCode  String        @unique
+  status         String        @default("PENDING")
+  slipFilename   String
+  slipData       Bytes
+  slipMimeType   String
+  slipSize       Int
+  slipUploadedAt DateTime      @default(now())
+  confirmedAt    DateTime?
+  notes          String?
+  ocrText        String?
+  autoVerified   Boolean       @default(false)
+  autoVerifiedAt DateTime?
+  autoVerifyScore Float?
+  events         PaymentEvent[]
+}
+
+model PaymentEvent {
+  id        String   @id @default(uuid())
+  payment   Payment  @relation(fields: [paymentId], references: [id])
+  paymentId String
+  type      String
+  message   String
+  createdAt DateTime @default(now())
+}

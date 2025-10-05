@@ -1,0 +1,10 @@
+node_modules/
+backend/dist/
+backend/uploads/
+backend/uploads-test/
+backend/dev.db
+backend/test.db
+backend/coverage/
+frontend/dist/
+.env
+.DS_Store
